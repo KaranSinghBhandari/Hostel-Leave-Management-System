@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Leave Form</title>
+    <link rel="stylesheet" href="form.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <h1>Hostel Leave Form</h1>
+    </header>
+    
+    <ul class="nav nav-tabs custom-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Go to Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="outingForm.html">Apply For Outing</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="form.html">Clear All</a>
+        </li>
+    </ul>
+
+    <main>
+        <div class="form-container">
+            <form action="form.php" method="post" autocomplete="off">
+                <section>
+                    <h2>Student Information</h2>
+                    <label for="studentName">Student Name:</label><span><p id="Sname_error" class="error"></p></span>
+                    <input type="text" id="studentName" name="studentName">
+                    <label for="mobileNo">Mobile No:</label><span><p id="Smobile_error" class="error"></p></span>
+                    <input type="text" id="mobileNo" name="mobileNo">
+                    <label for="studentUid">Student UID:</label><span><p id="Sid_error" class="error"></p></span>
+                    <input type="text" id="studentUid" name="studentUid">
+                    <label for="date">Date:</label><span><p id="date_error" class="error"></p></span>
+                    <input type="date" id="date" name="date">
+                </section>
+
+                <section>
+                    <h2>Course and Room Information</h2>
+                    <label for="course">Course:</label><span><p id="course_error" class="error"></p></span>
+                    <input type="text" id="course" name="course">
+                    <label for="sem">Semester:</label><span><p id="sem_error" class="error"></p></span>
+                    <input type="text" id="sem" name="sem">
+                    <label for="roomNo">Room No:</label><span><p id="room_error" class="error"></p></span>
+                    <input type="text" id="roomNo" name="roomNo">
+                    <label for="homeTown">Home Town:</label><span><p id="town_error" class="error"></p></span>
+                    <input type="text" id="homeTown" name="homeTown">
+                </section>
+
+                <section>
+                    <h2>Parent/Guardian Information</h2>
+                    <label for="fatherName">Father Name:</label><span><p id="Fname_error" class="error"></p></span>
+                    <input type="text" id="fatherName" name="fatherName">
+                    <label for="motherName">Mother Name:</label><span><p id="Mname_error" class="error"></p></span>
+                    <input type="text" id="motherName" name="motherName">
+                    <label for="parentMobile">Father/Mother Mobile No:</label><span><p id="Pmobile_error" class="error"></p></span>
+                    <input type="text" id="parentMobile" name="parentMobile">
+                    <label for="guardianName">Local Guardian Name:</label>
+                    <input type="text" id="guardianName" name="guardianName" placeholder="Not Compulsory">
+                    <label for="guardianMobile">Local Guardian Mobile No:</label>
+                    <input type="text" id="guardianMobile" name="guardianMobile" placeholder="Not Compulsory">
+                </section>
+
+                <section>
+                    <h2>Leave Information</h2>
+                    <label for="leavingDate">Leaving the Hostel From Date:</label><span><p id="Ldate_error" class="error"></p></span>
+                    <input type="date" id="leavingDate" name="leavingDate">
+                    <label for="returnDate">Return to Hostel Date:</label><span><p id="Rdate_error" class="error"></p></span>
+                    <input type="date" id="returnDate" name="returnDate">
+                    <label for="address">Complete Address during leave:</label><span><p id="address_error" class="error"></p></span>
+                    <textarea id="address" name="address" rows="1"></textarea>
+                    <label for="purpose">PURPOSE for leave:</label><span><p id="purpose_error" class="error"></p></span>
+                    <textarea id="purpose" name="purpose" rows="1"></textarea>
+                </section>
+
+                <section>
+                    <h2>Class Coordinator / Warden Information</h2>
+                    <label for="ccName">Class Coordinator Name:</label><span><p id="Cname_error" class="error"></p></span>
+                    <input type="text" id="ccName" name="ccName">
+                    <label for="ccEmail">Class Coordinator Email:</label><span><p id="Cemail_error" class="error"></p></span>
+                    <input type="email" id="ccEmail" name="ccEmail">
+                    <label for="WardenName">Warden Name:</label><span><p id="Wname_error" class="error"></p></span>
+                    <input type="text" id="WardenName" name="WardenName">
+                    <label for="wardenEmail">Warden Email:</label><span><p id="Wemail_error" class="error"></p></span>
+                    <input type="email" id="wardenEmail" name="wardenEmail">
+                </section>
+
+                <button type="submit" name="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Hostel Leave Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="form.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

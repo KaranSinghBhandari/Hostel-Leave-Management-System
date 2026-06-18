@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Outing Form</title>
+    <link rel="stylesheet" href="form.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <h1>Hostel Outing Form</h1>
+    </header>
+
+    <ul class="nav nav-tabs custom-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Go to Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="form.html">Apply For Leave</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="outingForm.html">Clear All</a>
+        </li>
+      </ul>
+
+    <main>
+        <div class="form-section">
+            <form action="outingForm.php" method="post" autocomplete="off">
+                <section>
+                    <h2>Student Information</h2>
+                    <label for="Sname">Student Name:</label><span><p id="Sname_error" class="error"></p></span>
+                    <input type="text" id="Sname" name="Sname">
+                    <label for="mobileNo">Mobile No:</label><span><p id="mobileNo_error" class="error"></p></span>
+                    <input type="text" id="mobileNo" name="mobileNo">
+                    <label for="StudentId:">Student ID:</label><span><p id="studentId_error" class="error"></p></span>
+                    <input type="text" id="StudentId" name="StudentId">
+                    <label for="date">Date:</label><span><p id="date_error" class="error"></p></span>
+                    <input type="date" id="date" name="date">
+                </section>
+                
+                <section>
+                    <h2>Course and Room Information</h2>
+                    <label for="course">Course:</label><span><p id="course_error" class="error"></p></span>
+                    <input type="text" id="course" name="course">
+
+                    <label for="sem">Semester:</label><span><p id="sem_error" class="error"></p></span>
+                    <input type="text" id="sem" name="sem">
+
+                    <label for="roomNo">Room No:</label><span><p id="room_error" class="error"></p></span>
+                    <input type="text" id="roomNo" name="roomNo">
+                </section>
+
+                <section>
+                    <h2>Parent/Guardian Information</h2>
+                    <label for="family">Parent / Local Guardian Name:</label><span><p id="Pname_error" class="error"></p></span>
+                    <input type="text" id="family" class="family">
+
+                    <label for="FmobileNo">Parent / Local Guardian Mobile No.:</label><span><p id="Fmobile_error" class="error"></p></span>
+                    <input type="text" id="FmobileNo" name="FmobileNo">
+
+                    <label for="purpose">PURPOSE for leave:</label><span><p id="purpose_error" class="error"></p></span>
+                    <textarea id="purpose" name="purpose" rows="1"></textarea>
+                </section>
+
+                <section>
+                    <h2>Warden Information</h2>
+                    <label for="WardenName">Warden Name: </label><span><p id="Wname_error" class="error"></p></span>
+                    <input type="text" id="WardenName" name="WardenName">
+
+                    <label for="WardenEmail">Warden Email: </label><span><p id="Wemail_error" class="error"></p></span>
+                    <input type="email" id="WardenEmail" name="WardenEmail">
+                </section>
+
+                <button type="submit" name="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+    <script src="outingForm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <footer>
+        <p>&copy; 2024 Hostel Leave Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

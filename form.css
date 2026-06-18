@@ -1,0 +1,207 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('nature2.jpg'); /* Replace with your image URL */
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the background image */
+    background-attachment: fixed;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Overlay Effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+    z-index: -1;
+}
+
+/* Header Styles */
+header {
+    background: rgba(0, 0, 0, 0.8);
+    color: #edddb8;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+}
+
+/* Navigation Styles */
+.nav-tabs {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-tabs .nav-item .nav-link {
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-tabs .nav-item .nav-link.active {
+    background-color: #4e54c8;
+    color: white;
+}
+
+.nav-tabs .nav-item .nav-link:hover {
+    background-color: #8f94fb;
+    color: white;
+}
+
+/* Main Section Styles */
+main {
+    padding: 50px;
+    width: 40%;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin-top: 80px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+/* Form Styles */
+#login-form {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+#login-form h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 2px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    margin-top: 0px;
+    margin-bottom: 3%;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    border-color: #8f94fb;
+    outline: none;
+    box-shadow: 0 0 8px rgba(143, 148, 251, 0.5);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s ease-in-out;
+    margin-top: 12px;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(90deg, #8f94fb, #4e54c8);
+    transform: scale(1.05);
+}
+
+.error {
+    font-weight: bold;
+    color: #ff2800;
+    font-size: 14px;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.9rem;
+    position: relative;
+    bottom: 2px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    #login-form h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Custom Styles for Additional Elements */
+#transfer {
+    font-weight: bold;
+    font-size: 15px;
+    font-style: italic;
+}
+
+#pad {
+    padding-left: 8px;
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 1.4rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    textarea {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    button[type="submit"] {
+        font-size: 1rem;
+    }
+}
