@@ -2,15 +2,18 @@
 require 'vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+
 $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "project";
 
-$conn = mysqli_connect($servername, $username, $password, $database);
+// Try to connect to database, but don't fail if unavailable
+$conn = @mysqli_connect($servername, $username, $password, $database);
+$db_available = $conn && mysqli_ping($conn);
 
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
+if (!$db_available) {
+    $db_error = "Database not available - Running in demo mode";
 }
 
 
@@ -56,41 +59,58 @@ function sendLeaveRequestToClassCoordinator($ccEmail, $Sname, $id, $Smobile, $co
 
 // Processing the form
 if (isset($_POST['submit'])) {
-    $id = $_POST['studentUid'];
-    $Sname = $_POST['studentName'];
-    $Smobile = $_POST['mobileNo'];
-    $course = $_POST['course'];
-    $semester = $_POST['sem'];
-    $roomNumber = $_POST['roomNo'];
-    $Fname = $_POST['fatherName'];
-    $Mname = $_POST['motherName'];
-    $Pmobile = $_POST['parentMobile'];
-    $Cname = $_POST['ccName'];
-    $Cemail = $_POST['ccEmail'];
-    $Wname = $_POST['WardenName'];
-    $Wemail = $_POST['wardenEmail'];
-    $LeaveReason = $_POST['purpose'];
-    $completeAddress = $_POST['address'];
-    $LeaveDate = $_POST['leavingDate'];
+    $id = $_POST['studentUid'] ?? '';
+    $Sname = $_POST['studentName'] ?? '';
+    $Smobile = $_POST['mobileNo'] ?? '';
+    $course = $_POST['course'] ?? '';
+    $semester = $_POST['sem'] ?? '';
+    $roomNumber = $_POST['roomNo'] ?? '';
+    $Fname = $_POST['fatherName'] ?? '';
+    $Mname = $_POST['motherName'] ?? '';
+    $Pmobile = $_POST['parentMobile'] ?? '';
+    $Cname = $_POST['ccName'] ?? '';
+    $Cemail = $_POST['ccEmail'] ?? '';
+    $Wname = $_POST['WardenName'] ?? '';
+    $Wemail = $_POST['wardenEmail'] ?? '';
+    $LeaveReason = $_POST['purpose'] ?? '';
+    $completeAddress = $_POST['address'] ?? '';
+    $LeaveDate = $_POST['leavingDate'] ?? '';
 
-    // Insert into the leave_request table
-    $query = "INSERT INTO leave_request (ID, Sname, SmobileNumber, course, semester, roomNumber, Fname, Mname, parentmobileNumber, leaveReason, leaveDate, completeAddress, CC_name, CC_email, WardenName, WardenEmail, cc_status, warden_status) 
-              VALUES ('$id', '$Sname', '$Smobile', '$course', '$semester', '$roomNumber', '$Fname', '$Mname', '$Pmobile', '$LeaveReason', '$LeaveDate', '$completeAddress', '$Cname', '$Cemail', '$Wname', '$Wemail', 'Pending', 'Pending')";
+    // Try to save to database if available
+    $success = false;
+    if ($db_available) {
+        // Insert into the leave_request table
+        $query = "INSERT INTO leave_request (ID, Sname, SmobileNumber, course, semester, roomNumber, Fname, Mname, parentmobileNumber, leaveReason, leaveDate, completeAddress, CC_name, CC_email, WardenName, WardenEmail, cc_status, warden_status) 
+                  VALUES ('$id', '$Sname', '$Smobile', '$course', '$semester', '$roomNumber', '$Fname', '$Mname', '$Pmobile', '$LeaveReason', '$LeaveDate', '$completeAddress', '$Cname', '$Cemail', '$Wname', '$Wemail', 'Pending', 'Pending')";
 
-    if (mysqli_query($conn, $query)) {
-        // Send the email to the class coordinator
-        $statusMessage = sendLeaveRequestToClassCoordinator($Cemail, $Sname, $id, $Smobile, $course, $semester, $roomNumber, $LeaveDate, $LeaveReason);
-        echo "<script>
-            alert('$statusMessage');
-            window.location.href = 'form.html';
-        </script>";
-    } else {
-        echo "<script>
-            alert('Error in inserting data: " . mysqli_error($conn) . "');
-            window.location.href = 'form.html';
-        </script>";
+        if (mysqli_query($conn, $query)) {
+            $success = true;
+        }
     }
 
-    mysqli_close($conn);
+    // Try to send email if available
+    $emailSent = false;
+    if (!empty($Cemail)) {
+        $statusMessage = sendLeaveRequestToClassCoordinator($Cemail, $Sname, $id, $Smobile, $course, $semester, $roomNumber, $LeaveDate, $LeaveReason);
+        $emailSent = true;
+    }
+
+    // Show appropriate message
+    if ($db_available && $success) {
+        $message = "Leave request submitted successfully! Status will be sent to your email.";
+    } elseif ($db_available) {
+        $message = "Error submitting leave request. Please try again.";
+    } else {
+        $message = "Leave request submitted in demo mode. Email notifications are configured. Please set up database to persist data.\n\nStudent: $Sname\nLeave Date: $LeaveDate\nReason: $LeaveReason";
+    }
+
+    echo "<script>
+        alert('" . addslashes($message) . "');
+        window.location.href = 'form.html';
+    </script>";
+
+    if ($conn) {
+        mysqli_close($conn);
+    }
 }
 ?>

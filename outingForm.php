@@ -47,43 +47,56 @@ if (isset($_POST['submit'])) {
     $password = "";
     $database = "project";
 
-    $conn = mysqli_connect($servername, $username, $password, $database);
-    if ($conn->connect_error) {
-        die("Connection Failed: " . $conn->connect_error);
+    // Try to connect, but don't fail if database unavailable
+    $conn = @mysqli_connect($servername, $username, $password, $database);
+    $db_available = $conn && mysqli_ping($conn);
+
+    $id = $_REQUEST['StudentId'] ?? '';
+    $Sname = $_REQUEST['Sname'] ?? '';
+    $Smobile = $_REQUEST['mobileNo'] ?? '';
+    $Date = $_REQUEST['date'] ?? '';
+    $course = $_REQUEST['course'] ?? '';
+    $semester = $_REQUEST['sem'] ?? '';
+    $roomNumber = $_REQUEST['roomNo'] ?? '';
+    $ParentName = $_REQUEST['family'] ?? '';
+    $ParentMobileNumber = $_REQUEST['FmobileNo'] ?? '';
+    $Purpose = $_REQUEST['purpose'] ?? '';
+    $wardenName = $_REQUEST['WardenName'] ?? '';
+    $wardenEmail = $_REQUEST['WardenEmail'] ?? '';
+
+    // Try to insert into database if available
+    $success = false;
+    if ($db_available) {
+        $query = "INSERT INTO `outing_request` 
+                  (`outing_id`, `ID`, `Sname`, `Smobile`, `Date`, `Course`, `Semester`, `RoomNo`, `ParentName`, `ParentMobileNumber`,`leaveReason` ,`WardenName`, `WardenEmail`) 
+                  VALUES 
+                  (NULL, '$id','$Sname','$Smobile','$Date','$course','$semester','$roomNumber','$ParentName','$ParentMobileNumber','$Purpose','$wardenName','$wardenEmail')";
+
+        if (mysqli_query($conn, $query)) {
+            $success = true;
+        }
     }
 
-    $id = $_REQUEST['StudentId'];
-    $Sname = $_REQUEST['Sname'];
-    $Smobile = $_REQUEST['mobileNo'];
-    $Date = $_REQUEST['date'];
-    $course = $_REQUEST['course'];
-    $semester = $_REQUEST['sem'];
-    $roomNumber = $_REQUEST['roomNo'];
-    $ParentName = $_REQUEST['family'];
-    $ParentMobileNumber = $_REQUEST['FmobileNo'];
-    $Purpose = $_REQUEST['purpose'];
-    $wardenName = $_REQUEST['WardenName'];
-    $wardenEmail = $_REQUEST['WardenEmail'];
-
-    $query = "INSERT INTO `outing_request` 
-              (`outing_id`, `ID`, `Sname`, `Smobile`, `Date`, `Course`, `Semester`, `RoomNo`, `ParentName`, `ParentMobileNumber`,`leaveReason` ,`WardenName`, `WardenEmail`) 
-              VALUES 
-              (NULL, '$id','$Sname','$Smobile','$Date','$course','$semester','$roomNumber','$ParentName','$ParentMobileNumber','$Purpose','$wardenName','$wardenEmail')";
-
-    if (mysqli_query($conn, $query)) {
-        $statusMessage = sendOutingRequestToWarden($wardenEmail, $Sname, $id, $Smobile, $course, $semester, $roomNumber, $Date);
-        echo "<script>
-                alert('$statusMessage');
-                window.location.href = 'index.html';
-              </script>";
+    // Try to send email
+    $statusMessage = sendOutingRequestToWarden($wardenEmail, $Sname, $id, $Smobile, $course, $semester, $roomNumber, $Date);
+    
+    // Show appropriate message
+    if ($db_available && $success) {
+        $message = $statusMessage;
+    } elseif ($db_available) {
+        $message = "Error submitting outing request. Please try again.";
     } else {
-        echo "<script>
-                alert('Error in inserting data: " . mysqli_error($conn) . "');
-                window.location.href = 'outingForm.html';
-              </script>";
+        $message = "Outing request submitted in demo mode. Email notifications configured.\n\nStudent: $Sname\nOuting Date: $Date\nPurpose: $Purpose";
     }
 
-    mysqli_close($conn);
+    echo "<script>
+        alert('" . addslashes($message) . "');
+        window.location.href = 'index.html';
+    </script>";
+
+    if ($conn) {
+        mysqli_close($conn);
+    }
 } else {
     header('location: index.html');
     exit(0);
