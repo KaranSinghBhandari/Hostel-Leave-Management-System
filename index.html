@@ -5,55 +5,129 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel Leave Management</title>
     <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
-<body>
-    <header>
-        <h1>Welcome to the Hostel Leave Management System</h1>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <header class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">Hostel Leave Management System</h1>
+            <p class="text-center text-indigo-100">Streamlined leave and outing requests for hostel residents</p>
+        </div>
     </header>
-    <ul class="nav nav-tabs">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="index.html">Go to Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="student-login.php">Student Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="warden-Login.php">Warden Login</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="class-coordinator.php">Class Coordinator Login</a>
-          </li>
-      </ul>
-    <main>
-        <section id="introduction">
-            <h2>Introduction</h2>
-            <p>This portal allows hostel residents to easily apply for leave, check their leave status, and view their leave history. Both students and wardens can access the system using their respective login credentials.</p>
-        </section>
-
-        <section id="features">
-            <h2>Features</h2>
-            <ul>
-                <li>Apply for leave online</li>
-                <li>Apply for outing online</li>
-                <li>Track leave application status</li>
-                <li>View leave history</li>
-                <li>Admin dashboard for managing leave requests</li>
+    
+    <nav class="bg-slate-800 border-b-2 border-indigo-500 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <ul class="flex flex-wrap gap-0 items-center justify-center">
+                <li class="nav-item">
+                    <a class="nav-link block px-6 py-4 text-white font-semibold text-center hover:bg-indigo-600 transition-all duration-300 active:bg-indigo-700" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link block px-6 py-4 text-white font-semibold text-center hover:bg-indigo-600 transition-all duration-300" href="student-login.php">Student Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link block px-6 py-4 text-white font-semibold text-center hover:bg-indigo-600 transition-all duration-300" href="warden-Login.php">Warden Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link block px-6 py-4 text-white font-semibold text-center hover:bg-indigo-600 transition-all duration-300" href="class-coordinator.php">CC Login</a>
+                </li>
             </ul>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <!-- Introduction Section -->
+        <section id="introduction" class="mb-12 bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-shadow">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-1 h-12 bg-gradient-to-b from-indigo-500 to-blue-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Welcome</h2>
+            </div>
+            <p class="text-white/90 text-lg leading-relaxed">This portal allows hostel residents to easily apply for leave and outings, check application status, and view their request history. Both students and wardens can access the system using their respective login credentials for seamless leave management.</p>
         </section>
 
-        <section id="login-section">
-            <h2>Login Options</h2>
-            <div class="login-buttons">
-                <a href="student-login.php" class="login-button">Student Login</a>
-                <a href="class-coordinator.php" class="login-button">Class Coordinator Login</a>
-                <a href="warden-Login.php" class="login-button">Warden Login</a>
+        <!-- Features Section -->
+        <section id="features" class="mb-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-1 h-12 bg-gradient-to-b from-indigo-500 to-blue-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Key Features</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">📋</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Apply for Leave</h3>
+                    <p class="text-white/80">Easily submit leave requests with all required information</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">🚗</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Apply for Outing</h3>
+                    <p class="text-white/80">Request short-term outings with quick approval process</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">📊</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Track Status</h3>
+                    <p class="text-white/80">Real-time updates on your application status</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">📜</div>
+                    <h3 class="text-xl font-bold text-white mb-2">View History</h3>
+                    <p class="text-white/80">Access all your past leave and outing requests</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">🎛️</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Admin Dashboard</h3>
+                    <p class="text-white/80">Comprehensive tools for wardens to manage requests</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-indigo-500 transition-all duration-300 hover:shadow-lg">
+                    <div class="text-3xl mb-3">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Fast & Easy</h3>
+                    <p class="text-white/80">User-friendly interface for smooth experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="mb-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-1 h-12 bg-gradient-to-b from-indigo-500 to-blue-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Get Started</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <a href="student-login.php" class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 p-8 text-center text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="text-5xl mb-4">👨‍🎓</div>
+                        <h3 class="text-2xl font-bold mb-2">Student Login</h3>
+                        <p class="text-indigo-100 mb-4">Access your leave and outing portal</p>
+                        <span class="inline-block bg-white/20 px-6 py-2 rounded-lg font-semibold hover:bg-white/30 transition-all">Sign In</span>
+                    </div>
+                </a>
+                <a href="warden-Login.php" class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-8 text-center text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="text-5xl mb-4">🛡️</div>
+                        <h3 class="text-2xl font-bold mb-2">Warden Login</h3>
+                        <p class="text-blue-100 mb-4">Manage and approve leave requests</p>
+                        <span class="inline-block bg-white/20 px-6 py-2 rounded-lg font-semibold hover:bg-white/30 transition-all">Sign In</span>
+                    </div>
+                </a>
+                <a href="class-coordinator.php" class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 p-8 text-center text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="text-5xl mb-4">👨‍🏫</div>
+                        <h3 class="text-2xl font-bold mb-2">Coordinator Login</h3>
+                        <p class="text-cyan-100 mb-4">Class coordinator approval panel</p>
+                        <span class="inline-block bg-white/20 px-6 py-2 rounded-lg font-semibold hover:bg-white/30 transition-all">Sign In</span>
+                    </div>
+                </a>
             </div>
         </section>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-    <footer>
-        <p>&copy; 2024 Hostel Leave Management System. All rights reserved.</p>
+    <footer class="bg-slate-900 border-t border-slate-700 mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-8 text-center text-white/70">
+            <p>&copy; 2024 Hostel Leave Management System. All rights reserved.</p>
+            <p class="text-sm mt-2 text-white/50">Designed for efficient hostel administration</p>
+        </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>
